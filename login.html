@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Login</title>
+    <link rel="stylesheet" href="style.css">
+
+    <script>
+        function checkLogin(event) {
+            event.preventDefault(); 
+            var code = document.getElementById("code").value;
+            var errorMsg = document.getElementById("error-message");
+
+            if (code === "202311651") {
+                // Clear animation record
+                localStorage.removeItem("welcomePlayed");
+
+                // Fade out before redirect
+                document.body.classList.add("fade-out");
+
+                setTimeout(function() {
+                    window.location.href = "home.html";
+                }, 1000);
+            } else {
+                // Show cute error message
+                errorMsg.textContent = "PWEDE PA BA? 🥺🥺🥺";
+                document.getElementById("code").value = "";
+            }
+        }
+    </script>
+</head>
+<body>
+
+    <!-- 🎈 Floating Balloons in Background -->
+    <div class="balloon-bg">
+        <div class="balloon pink"></div>
+        <div class="balloon blue"></div>
+        <div class="balloon yellow"></div>
+        <div class="balloon purple"></div>
+        <div class="balloon green"></div>
+    </div>
+
+    <h1>Welcome 🎉</h1>
+
+    <form onsubmit="checkLogin(event)">
+        <label for="code">Enter Access Code:</label><br><br>
+        <input type="text" id="code" name="code" placeholder="Enter code..." required><br>
+        <p id="error-message" style="color: red; font-weight: bold;"></p>
+        <input type="submit" value="Login">
+    </form>
+
+</body>
+</html>

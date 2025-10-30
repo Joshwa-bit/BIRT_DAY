@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Home - Love & Cake</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- 🎈 Floating Balloons in Background -->
+    <div class="balloon-bg">
+        <div class="balloon pink"></div>
+        <div class="balloon blue"></div>
+        <div class="balloon yellow"></div>
+        <div class="balloon purple"></div>
+        <div class="balloon green"></div>
+    </div>
+
+    <!-- 🌟 Welcome Message Overlay -->
+    <div id="welcome-screen">
+        <div class="welcome-message">
+            <h2>🎉 Happy 21st Birthday, Krisma Faye! 🎂</h2>
+            <p>May your day be filled with love, joy, and lots of cake! ❤️</p>
+        </div>
+    </div>
+
+    <!-- 🎂 Main Page Content -->
+    <div id="main-content" style="display:none;">
+        <div class="cake-container">
+            <div class="number">21</div>
+            <div class="cake">🎂</div>
+        </div>
+
+        <h1>HAPPY BIRTHDAY KRISMA FAYE G. ABAY! 🎉</h1>
+
+        <nav>
+            <a href="home.html">Home</a>
+            <a href="gallery.html">Gallery</a>
+            <a href="message.html">Message</a>
+        </nav>
+
+        <div class="love-message">
+            <p>ENJOY YOUR DAY!</p>
+            <p>MORE BIRTHDAYS TO COME! 🫶</p>
+        </div>
+    </div>
+
+    <script>
+        window.addEventListener("load", function () {
+            const welcomeScreen = document.getElementById("welcome-screen");
+            const mainContent = document.getElementById("main-content");
+            const hasPlayed = localStorage.getItem("welcomePlayed");
+
+            if (hasPlayed) {
+                // Skip animation if already seen
+                welcomeScreen.style.display = "none";
+                mainContent.style.display = "block";
+            } else {
+                // Play animation only once after login
+                setTimeout(() => {
+                    welcomeScreen.classList.add("fade-out");
+                    setTimeout(() => {
+                        welcomeScreen.style.display = "none";
+                        mainContent.style.display = "block";
+                        localStorage.setItem("welcomePlayed", "true");
+                    }, 1000);
+                }, 3000);
+            }
+        });
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gallery - Sweet Memories</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- 🎈 Background Balloons -->
+    <div class="balloon-bg">
+        <div class="balloon pink"></div>
+        <div class="balloon blue"></div>
+        <div class="balloon yellow"></div>
+        <div class="balloon purple"></div>
+        <div class="balloon green"></div>
+    </div>
+
+    <h1>Sweet Memories & Celebrations</h1>
+    <p class="subtitle">A collection of our most cherished moments 🎂❤️</p>
+
+    <nav>
+        <a href="home.html">Home</a> |
+        <a href="gallery.html">Gallery</a> |
+        <a href="message.html">Message</a>
+    </nav>
+    
+
+    <!-- 🌟 FEATURED VIDEO -->
+    <section class="featured-video">
+        <h2>✨Special Moment ✨</h2>
+        <video controls poster="thumb-feature.jpg" onclick="openFullscreen(this)">
+            <source src="frontvideo.mp4" type="video/mp4">
+            Your browser does not support the video tag.
+        </video>
+    </section>
+
+    <!-- 🖼️ IMAGE GALLERY -->
+    <section class="gallery">
+        <div class="card"><img src="images1.jpg" alt="Memory 1" onclick="openFullscreen(this)"><div class="caption">Memory 1</div></div>
+        <div class="card"><img src="images2.jpg" alt="Memory 2" onclick="openFullscreen(this)"><div class="caption">Memory 2</div></div>
+        <div class="card"><img src="images3.jpg" alt="Memory 3" onclick="openFullscreen(this)"><div class="caption">Memory 3</div></div>
+        <div class="card"><img src="images4.jpg" alt="Memory 4" onclick="openFullscreen(this)"><div class="caption">Memory 4</div></div>
+        <div class="card"><img src="images5.jpg" alt="Memory 5" onclick="openFullscreen(this)"><div class="caption">Memory 5</div></div>
+        <div class="card"><img src="images6.jpg" alt="Memory 6" onclick="openFullscreen(this)"><div class="caption">Memory 6</div></div>
+        <div class="card"><img src="images7.jpg" alt="Memory 7" onclick="openFullscreen(this)"><div class="caption">Memory 7</div></div>
+        <div class="card"><img src="images8.jpg" alt="Memory 8" onclick="openFullscreen(this)"><div class="caption">Memory 8</div></div>
+        <div class="card"><img src="images9.jpeg" alt="Memory 9" onclick="openFullscreen(this)"><div class="caption">Memory 9</div></div>
+        <div class="card"><img src="images10.jpeg" alt="Memory 10" onclick="openFullscreen(this)"><div class="caption">Memory 10</div></div>
+        <div class="card"><img src="images11.jpg" alt="Memory 11" onclick="openFullscreen(this)"><div class="caption">Memory 11</div></div>
+        <div class="card"><img src="images12.png" alt="Memory 12" onclick="openFullscreen(this)"><div class="caption">Memory 12</div></div>
+    </section>
+
+    <!-- 🎥 VIDEO GALLERY -->
+    <section class="gallery">
+        <div class="card">
+            <video controls poster="thumb1.jpg" onclick="openFullscreen(this)">
+                <source src="video1.mp4" type="video/mp4">
+            </video>
+            <div class="caption">Video 1 🎥</div>
+        </div>
+        <div class="card">
+            <video controls poster="thumb2.jpg" onclick="openFullscreen(this)">
+                <source src="video2.mp4" type="video/mp4">
+            </video>
+            <div class="caption">Video 2 💕</div>
+        </div>
+        <div class="card">
+            <video controls poster="thumb3.jpg" onclick="openFullscreen(this)">
+                <source src="video3.mp4" type="video/mp4">
+            </video>
+            <div class="caption">Video 3 🌸</div>
+        </div>
+        <div class="card">
+            <video controls poster="thumb4.jpg" onclick="openFullscreen(this)">
+                <source src="video4.mp4" type="video/mp4">
+            </video>
+            <div class="caption">Video 4 ❤️</div>
+        </div>
+    </section>
+
+    <!-- 🌸 Fullscreen viewer -->
+    <div id="fullscreen-viewer" onclick="closeFullscreen()">
+        <span id="close-btn">&times;</span>
+        <img id="full-img" src="">
+        <video id="full-video" controls></video>
+    </div>
+
+    <footer class="footer">
+        <p>Made with ❤️ for our sweetest memories | © 2025</p>
+    </footer>
+
+    <script>
+    function openFullscreen(element) {
+        const viewer = document.getElementById("fullscreen-viewer");
+        const fullImg = document.getElementById("full-img");
+        const fullVideo = document.getElementById("full-video");
+
+        viewer.style.display = "flex";
+
+        if (element.tagName === "IMG") {
+            fullImg.src = element.src;
+            fullImg.style.display = "block";
+            fullVideo.style.display = "none";
+        } else if (element.tagName === "VIDEO") {
+            fullVideo.src = element.currentSrc || element.src;
+            fullVideo.style.display = "block";
+            fullImg.style.display = "none";
+            fullVideo.pause(); // No auto-play
+        }
+    }
+
+    function closeFullscreen() {
+        const viewer = document.getElementById("fullscreen-viewer");
+        const fullVideo = document.getElementById("full-video");
+
+        viewer.style.display = "none";
+        fullVideo.pause();
+    }
+
+    document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") closeFullscreen();
+    });
+    </script>
+</body>
+</html>

@@ -1,0 +1,408 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    text-align: center;
+    color: #444;
+    background: linear-gradient(to bottom right, #ffe6f2, #fff0f5);
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+/* 🌈 HEADINGS */
+h1 {
+    color: #ff4081;
+    font-size: 2.5em;
+    margin: 40px 0 10px;
+}
+
+h2 {
+    color: #ff6fa0;
+    font-size: 1.8em;
+    margin: 25px 0;
+}
+
+.subtitle {
+    font-size: 18px;
+    color: #555;
+    margin-bottom: 25px;
+    font-style: italic;
+}
+
+/* 💕 NAVIGATION */
+nav {
+    margin: 20px 0;
+}
+
+nav a {
+    text-decoration: none;
+    color: #ff4081;
+    margin: 0 10px;
+    font-weight: bold;
+    border: 2px solid #ff4081;
+    padding: 8px 18px;
+    border-radius: 25px;
+    transition: all 0.3s ease;
+}
+
+nav a:hover {
+    background: #ff4081;
+    color: #fff;
+}
+
+/* 🎈 FLOATING BALLOONS BACKGROUND */
+.balloon-bg {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    z-index: -1;
+    pointer-events: none;
+}
+
+.balloon {
+    position: absolute;
+    bottom: -150px;
+    width: 60px;
+    height: 80px;
+    border-radius: 50%;
+    opacity: 0.8;
+    animation: float 10s infinite ease-in;
+}
+
+@keyframes float {
+    0% { transform: translateY(0); opacity: 0.8; }
+    100% { transform: translateY(-110vh); opacity: 0; }
+}
+
+.pink { background: pink; left: 10%; animation-delay: 1s; }
+.blue { background: lightblue; left: 30%; animation-delay: 2s; }
+.yellow { background: #fff59d; left: 50%; animation-delay: 1s; }
+.purple { background: #d1c4e9; left: 70%; animation-delay: 2s; }
+.green { background: #c8e6c9; left: 90%; animation-delay: 1s; }
+
+/* 🌟 FADE EFFECTS */
+.fade-out {
+    animation: fadeOut 1s forwards;
+}
+@keyframes fadeOut {
+    to { opacity: 0; }
+}
+
+.fade-in {
+    opacity: 0;
+    transform: translateY(20px);
+    animation: fadeIn 0.8s forwards;
+}
+@keyframes fadeIn {
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* 🎂 HOME PAGE SPECIAL STYLES */
+#welcome-screen {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(to bottom right, #ffb6c1, #ffe4e1);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #fff;
+    z-index: 1000;
+    transition: opacity 1s ease;
+}
+
+.welcome-message {
+    text-align: center;
+    font-size: 1.5em;
+    animation: fadeIn 2s ease forwards;
+}
+
+.cake-container {
+    margin-top: 40px;
+    font-size: 4em;
+}
+
+.number {
+    font-size: 2.5em;
+    font-weight: bold;
+    color: #ff4081;
+}
+
+.love-message {
+    margin-top: 30px;
+    font-size: 1.2em;
+    color: #ff4081;
+}
+
+/* 🔐 LOGIN PAGE */
+form {
+    background: #fff;
+    max-width: 400px;
+    margin: 80px auto;
+    padding: 30px;
+    border-radius: 20px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+}
+
+label {
+    display: block;
+    font-weight: bold;
+    color: #ff4081;
+}
+
+input[type="text"], textarea {
+    width: 80%;
+    padding: 10px;
+    margin-top: 10px;
+    border: 2px solid #ff80ab;
+    border-radius: 10px;
+    outline: none;
+}
+
+input[type="submit"] {
+    background: #ff4081;
+    color: white;
+    border: none;
+    padding: 10px 25px;
+    border-radius: 25px;
+    margin-top: 20px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: background 0.3s;
+}
+
+input[type="submit"]:hover {
+    background: #ff80ab;
+}
+
+/* 🖼️ GALLERY PAGE */
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 25px;
+    padding: 40px 20px;
+    max-width: 1100px;
+    margin: auto;
+}
+
+.card {
+    background: #fff;
+    border-radius: 15px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    overflow: hidden;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.card:hover {
+    transform: scale(1.05);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+}
+
+.card img,
+.card video {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+}
+
+.caption {
+    padding: 10px;
+    font-size: 14px;
+    font-weight: bold;
+    color: #ff4081;
+}
+
+/* 💌 MESSAGE PAGE */
+textarea {
+    width: 80%;
+    height: 120px;
+    border: 2px solid #ff80ab;
+    border-radius: 10px;
+    padding: 10px;
+    font-size: 1em;
+    resize: none;
+    margin-top: 15px;
+}
+
+/* 🌸 FOOTER */
+footer, .footer {
+    background: #ff80ab;
+    color: white;
+    padding: 15px 0;
+    margin-top: 40px;
+    font-size: 14px;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Arial', sans-serif;
+    background: linear-gradient(to bottom right, #ffc0cb, #ffe4e1);
+    color: #d80073;
+    text-align: center;
+}
+
+/* 🎈 Balloons */
+.balloon-bg {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    overflow: hidden;
+}
+.balloon {
+    width: 60px;
+    height: 80px;
+    border-radius: 50%;
+    position: absolute;
+    bottom: -100px;
+    animation: float 10s infinite ease-in-out;
+    opacity: 0.8;
+}
+.balloon.pink { background: #ffb6c1; left: 10%; animation-delay: 0s; }
+.balloon.blue { background: #87cefa; left: 30%; animation-delay: 1s; }
+.balloon.yellow { background: #fff68f; left: 50%; animation-delay: 2s; }
+.balloon.purple { background: #dda0dd; left: 70%; animation-delay: 1s; }
+.balloon.green { background: #98fb98; left: 90%; animation-delay: 2s; }
+
+@keyframes float {
+    0% { transform: translateY(0); }
+    100% { transform: translateY(-120vh); }
+}
+
+/* 🎀 Title & Subtitle */
+h1 {
+    font-size: 48px;
+    margin-top: 30px;
+}
+.subtitle {
+    font-size: 20px;
+    margin-bottom: 20px;
+    color: #b4004e;
+}
+
+/* 🔗 Navigation */
+nav {
+    margin-bottom: 20px;
+}
+nav a {
+    color: #d80073;
+    text-decoration: none;
+    font-weight: bold;
+}
+nav a:hover {
+    color: #ff1493;
+}
+
+/* 🎞️ Featured Video */
+.featured-video {
+    margin: 20px auto;
+}
+.featured-video video {
+    width: 80%;
+    max-width: 700px;
+    border-radius: 15px;
+    cursor: pointer;
+}
+
+/* 🖼️ Gallery Grid */
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 15px;
+    padding: 20px;
+}
+.card {
+    background: #fff;
+    border-radius: 12px;
+    padding: 10px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    transition: transform 0.3s ease;
+}
+.card:hover {
+    transform: scale(1.05);
+}
+.card img,
+.card video {
+    width: 100%;
+    height: auto;
+    border-radius: 10px;
+    object-fit: contain;
+    cursor: pointer;
+}
+.caption {
+    margin-top: 8px;
+    font-weight: bold;
+    color: #d80073;
+}
+
+/* 🖥️ Fullscreen Viewer */
+#fullscreen-viewer {
+    display: none;
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: rgba(0,0,0,0.9);
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+#fullscreen-viewer img,
+#fullscreen-viewer video {
+    max-width: 90%;
+    max-height: 90%;
+    border-radius: 10px;
+}
+#close-btn {
+    position: absolute;
+    top: 20px;
+    right: 40px;
+    color: white;
+    font-size: 50px;
+    cursor: pointer;
+}
+
+/* 💖 Footer */
+.footer {
+    margin-top: 40px;
+    padding: 10px;
+    background: #ffb6c1;
+    color: #d80073;
+    font-weight: bold;
+}
+
+.card {
+    background: #fff;
+    border-radius: 12px;
+    padding: 10px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    transition: transform 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.card:hover {
+    transform: scale(1.05);
+}
+
+.card img,
+.card video {
+    width: 100%;
+    height: 300px;           /* ✅ Make all gallery items even height */
+    border-radius: 10px;
+    object-fit: contain;     /* ✅ Keeps full image/video visible (no cropping) */
+    background-color: #fff;  /* Helps with transparent/odd ratio images */
+    cursor: pointer;
+}
